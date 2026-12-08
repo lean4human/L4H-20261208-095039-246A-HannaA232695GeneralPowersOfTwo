@@ -24,6 +24,30 @@
           "value": "该猜想给出一个关于 $k$ 的统一线性阈值，从该阈值起，指数生成函数的系数模 $2^k$ 全为零。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two exponents give (k,n)=(2,10) and (3,18) at their cutoffs. The published coefficient table has a(9) ≡ 2 mod 4 and a(17) ≡ 4 mod 8. For k>1, 8k is at least 16, so natural subtraction gives the source cutoff exactly.",
+        "correspondence": {
+          "conclusion": "Every integer coefficient a(n) at the indicated indices is divisible by the integer 2^k.",
+          "correspondence": "The English and Chinese statements and the frozen Lean proposition preserve the normalization, degree convention, inclusive cutoff and full range of exponents.",
+          "definitions": "A is the unique rational formal solution and a(n) is n! times its degree-n coefficient, expressed in Lean by equality to the rational cast of an integer.",
+          "hypotheses": "The source requires A(0)=1 and A'(x)=A(x(A'(x))^5). Both indices are natural numbers, with k>1 and n at least 8k-6. The inner series vanishes at zero.",
+          "reviewer": "site-review-dRgiGouNmbXmKpupEc_fs3tEsxu_8PbCDa4njSQ8QVE",
+          "scope": "The two separately printed higher-power cases follow by taking k=2 and k=3. The modulo-five and parity congruences are separately recorded for the same series.",
+          "source_statement": "In OEIS A232695 revision 22, the fifth COMMENTS congruence is “a(n) == 0 (mod 2^k) for n>=(8*k-6) for k>1.” NAME supplies the equation, EXAMPLE supplies the factorial convention, and OFFSET starts at zero."
+        },
+        "dependencies": "The target uses Mathlib rational formal power series. The audit checks HannaA232695Congruences.result and HannaEGFMachinery at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Rational formal power series, zero-based natural indices, natural exponents greater than one, and integer exponential coefficients.",
+        "evidence": {
+          "audit_sha256": "7581ad255d635eaf4f683415e52377c2d9d23bfc38ec2b1ce11eaa68526931e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b154c7764dba3ca87d516b78b2515de2aeb421e2628e3a4da20b9c11386e014"
+        },
+        "nonvacuity": "The independently compiled triangular recurrence at parameters (5, 1, false) constructs the normalized solution, proves uniqueness and yields integer exponential coefficients.",
+        "preparer": "site-publication-cf251c701cb9c5b4bcd214e317212fe6fb19f497",
+        "reviewer": "site-review-dRgiGouNmbXmKpupEc_fs3tEsxu_8PbCDa4njSQ8QVE",
+        "source_sha256": "ae454d18bf25adbd7945f92ded6e32e3667aeb57753e2016b11c9304d58c3040",
+        "target_digest": "28b8ea557aef448dbd0e7764fb1755dcf851081f7dfacc2c55bf3b06ed8d30cb"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "cf251c701cb9c5b4bcd214e317212fe6fb19f497",
         "sha256": "ae454d18bf25adbd7945f92ded6e32e3667aeb57753e2016b11c9304d58c3040"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28b8ea557aef448dbd0e7764fb1755dcf851081f7dfacc2c55bf3b06ed8d30cb"
     }
   }

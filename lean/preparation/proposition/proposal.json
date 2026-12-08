@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).",
+      "id": "normalized-equation",
+      "lean_fragment": "PowerSeries.constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A =\n      A.subst (PowerSeries.X * (PowerSeries.derivative (R := ℚ) A) ^ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean formulation includes existence and uniqueness of the normalized series",
+      "id": "unique-formal-series",
+      "lean_fragment": "∃ A : PowerSeries ℚ, hannaA232695IsSolution A ∧\n    (∀ B : PowerSeries ℚ, hannaA232695IsSolution B → B = A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)=n!\\,[x^n]A(x)$",
+      "id": "integer-exponential-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all natural numbers $k,n$ with $k>1$ and $n\\ge 8k-6$,\n$$\n2^k\\mid a(n).\n$$",
+      "id": "uniform-powers-of-two",
+      "lean_fragment": "∀ k n : ℕ, 1 < k → 8 * k - 6 ≤ n → (2 : ℤ) ^ k ∣ a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf251c701cb9c5b4bcd214e317212fe6fb19f497",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the cutoff for each exponent k greater than one using the integer exponential coefficients of the unique normalized rational formal solution. The cases k = 2 and k = 3 give the two preceding congruences in the OEIS entry.",
+      "credit": "Paul D. Hanna introduced the power-of-two family in OEIS revision 2 in 2013 and corrected the cutoff in revision 17. Revision 22 is the approved text. TrureTuring’s fixed A232695 result establishes integrality, the modulo-five congruence and parity from index four.",
+      "motivation": "The conjecture gives a uniform linear cutoff in the exponent after which the terms of OEIS A232695 vanish modulo the corresponding power of two.",
+      "statement": "Let $A(x)$ be the normalized rational formal power series specified by\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).\n$$\nIts integer exponential coefficients are $a(n)=n!\\,[x^n]A(x)$. Prove that for all natural numbers $k,n$ with $k>1$ and $n\\ge 8k-6$,\n$$\n2^k\\mid a(n).\n$$\nThe separately listed cases are $4\\mid a(n)$ for $n\\ge 10$ and $8\\mid a(n)$ for $n\\ge 18$.",
+      "title": "Hanna’s OEIS A232695 conjecture on divisibility by powers of two"
+    },
+    "zh": {
+      "contribution": "Lean 目标用唯一正规化有理形式解的整数指数生成系数表达每个大于一的指数所对应的阈值。取 k = 2 和 k = 3 即得 OEIS 条目中前两条特例。",
+      "credit": "Paul D. Hanna 于 2013 年在 OEIS 第 2 版提出二的幂整除猜想，并在第 17 版修正阈值。审核所用的是获批的第 22 版。固定版本的 TrureTuring A232695 声明确立了系数整性、模 5 同余及下标从 4 起的奇偶性。",
+      "motivation": "该猜想给出关于指数的统一线性阈值。达到该阈值时，OEIS A232695 的数列项模相应的二次幂为零。",
+      "statement": "设 $A(x)$ 为下列方程确定的正规化有理系数形式幂级数\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).\n$$\n其指数生成函数的整数系数为 $a(n)=n!\\,[x^n]A(x)$。证明对所有满足 $k>1$ 且 $n\\ge 8k-6$ 的自然数 $k,n$，都有\n$$\n2^k\\mid a(n).\n$$\n原文单列的两种情形为 $n\\ge 10$ 时 $4\\mid a(n)$，以及 $n\\ge 18$ 时 $8\\mid a(n)$。",
+      "title": "Hanna 的 OEIS A232695 二的幂整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-095039-246A-HannaA232695GeneralPowersOfTwo",
+  "review_scope": {
+    "boundary_cases": "The first two exponents give (k,n)=(2,10) and (3,18) at their cutoffs. The published coefficient table has a(9) ≡ 2 mod 4 and a(17) ≡ 4 mod 8. For k>1, 8k is at least 16, so natural subtraction gives the source cutoff exactly.",
+    "correspondence": {
+      "conclusion": "Every integer coefficient a(n) at the indicated indices is divisible by the integer 2^k.",
+      "correspondence": "The English and Chinese statements and the frozen Lean proposition preserve the normalization, degree convention, inclusive cutoff and full range of exponents.",
+      "definitions": "A is the unique rational formal solution and a(n) is n! times its degree-n coefficient, expressed in Lean by equality to the rational cast of an integer.",
+      "hypotheses": "The source requires A(0)=1 and A'(x)=A(x(A'(x))^5). Both indices are natural numbers, with k>1 and n at least 8k-6. The inner series vanishes at zero.",
+      "reviewer": "site-review-dRgiGouNmbXmKpupEc_fs3tEsxu_8PbCDa4njSQ8QVE",
+      "scope": "The two separately printed higher-power cases follow by taking k=2 and k=3. The modulo-five and parity congruences are separately recorded for the same series.",
+      "source_statement": "In OEIS A232695 revision 22, the fifth COMMENTS congruence is “a(n) == 0 (mod 2^k) for n>=(8*k-6) for k>1.” NAME supplies the equation, EXAMPLE supplies the factorial convention, and OFFSET starts at zero."
+    },
+    "dependencies": "The target uses Mathlib rational formal power series. The audit checks HannaA232695Congruences.result and HannaEGFMachinery at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Rational formal power series, zero-based natural indices, natural exponents greater than one, and integer exponential coefficients.",
+    "nonvacuity": "The independently compiled triangular recurrence at parameters (5, 1, false) constructs the normalized solution, proves uniqueness and yields integer exponential coefficients.",
+    "preparer": "site-publication-cf251c701cb9c5b4bcd214e317212fe6fb19f497",
+    "reviewer": "site-review-dRgiGouNmbXmKpupEc_fs3tEsxu_8PbCDa4njSQ8QVE",
+    "source_sha256": "ae454d18bf25adbd7945f92ded6e32e3667aeb57753e2016b11c9304d58c3040",
+    "target_digest": "28b8ea557aef448dbd0e7764fb1755dcf851081f7dfacc2c55bf3b06ed8d30cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A232695, revision 22 (3 December 2013), fifth congruence in COMMENTS (%C): “a(n) == 0 (mod 2^k) for n>=(8*k-6) for k>1.” The preceding two lines are the cases k = 2 and k = 3. The normalized equation appears in %N, with the exponential expansion in %e and zero offset in %O.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna states the cutoff 8k−6 in his revision 17 of A232695 on 28 November 2013. The pinned TrureTuring theorem HannaA232695Congruences.result proves integrality at every index, congruence to one modulo five at every index and evenness from index four.",
+    "revision": "cf251c701cb9c5b4bcd214e317212fe6fb19f497",
+    "sha256": "ae454d18bf25adbd7945f92ded6e32e3667aeb57753e2016b11c9304d58c3040"
+  },
+  "source_digest": "ae454d18bf25adbd7945f92ded6e32e3667aeb57753e2016b11c9304d58c3040",
+  "sources": {
+    "README.md": {
+      "sha256": "ae454d18bf25adbd7945f92ded6e32e3667aeb57753e2016b11c9304d58c3040"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- The normalization and formal generating equation of OEIS A232695. -/\ndef hannaA232695IsSolution (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A =\n      A.subst (PowerSeries.X * (PowerSeries.derivative (R := ℚ) A) ^ 5)\n\n/-- Hanna's divisibility conjecture for all powers of two with exponent greater than one. -/\ndef wishpool_target_prop : Prop :=\n  ∃ A : PowerSeries ℚ, hannaA232695IsSolution A ∧\n    (∀ B : PowerSeries ℚ, hannaA232695IsSolution B → B = A) ∧\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a n : ℚ)) ∧\n      (∀ k n : ℕ, 1 < k → 8 * k - 6 ≤ n → (2 : ℤ) ^ k ∣ a n)\n",
+    "state": "preparing",
+    "target_digest": "28b8ea557aef448dbd0e7764fb1755dcf851081f7dfacc2c55bf3b06ed8d30cb"
+  },
+  "target_id": "proposition"
+}
