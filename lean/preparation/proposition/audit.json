@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factor x makes the constant coefficient of the inner series zero. The constant coefficient equation forces A'(0)=1.",
+      "clause": "normalized-equation",
+      "conclusion": "A'(x)=A(x(A'(x))^5) as a formal series identity.",
+      "definitions": "PowerSeries.derivative and subst give formal differentiation and composition. The exponent five is on A' inside the substitution.",
+      "dependencies": "The target uses Mathlib rational formal power series. The audit checks HannaA232695Congruences.result and HannaEGFMachinery at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The constant coefficient of A equals one.",
+      "nonvacuity": "The independently compiled triangular recurrence at parameters (5, 1, false) constructs the normalized solution, proves uniqueness and yields integer exponential coefficients.",
+      "quantifiers": "The defining equation constrains the witness A in ℚ[[x]].",
+      "scope_and_credit": "Paul D. Hanna, OEIS A232695 NAME in revision 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence starts from A(0)=1 and computes each next coefficient from coefficients already fixed.",
+      "clause": "unique-formal-series",
+      "conclusion": "The target refers to the unique series specified by the source.",
+      "definitions": "Normalized solution means satisfying both parts of hannaA232695IsSolution.",
+      "dependencies": "The target uses Mathlib rational formal power series. The audit checks HannaA232695Congruences.result and HannaEGFMachinery at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The uniqueness implication assumes that B satisfies the same rational formal equation and normalization.",
+      "nonvacuity": "The independently compiled triangular recurrence at parameters (5, 1, false) constructs the normalized solution, proves uniqueness and yields integer exponential coefficients.",
+      "quantifiers": "There is a normalized A, and every normalized solution B equals A.",
+      "scope_and_credit": "The series specification in A232695 is supported by the fixed integral triangular recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offset is zero, a(0)=1, and the example starts with 1, 1, 1, 11, 266.",
+      "clause": "integer-exponential-coefficients",
+      "conclusion": "The integer sequence has the source exponential coefficient convention.",
+      "definitions": "The integer a(n) casts to the rational number n! times the ordinary degree-n coefficient.",
+      "dependencies": "The target uses Mathlib rational formal power series. The audit checks HannaA232695Congruences.result and HannaEGFMachinery at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "A is the normalized rational formal solution.",
+      "nonvacuity": "The independently compiled triangular recurrence at parameters (5, 1, false) constructs the normalized solution, proves uniqueness and yields integer exponential coefficients.",
+      "quantifiers": "One integer sequence represents the coefficients at every natural index.",
+      "scope_and_credit": "Hanna’s A232695 EXAMPLE and OFFSET. The fixed TrureTuring result verifies integrality for all indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint is included. Modulo 4 begins at index 10 and modulo 8 begins at index 18.",
+      "clause": "uniform-powers-of-two",
+      "conclusion": "Every indicated a(n) is divisible by 2^k.",
+      "definitions": "Integer divisibility by 2^k represents the zero residue modulo that power.",
+      "dependencies": "The target uses Mathlib rational formal power series. The audit checks HannaA232695Congruences.result and HannaEGFMachinery at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The a(n) in the conclusion are the integer exponential coefficients of the source solution.",
+      "nonvacuity": "The independently compiled triangular recurrence at parameters (5, 1, false) constructs the normalized solution, proves uniqueness and yields integer exponential coefficients.",
+      "quantifiers": "For all natural k and n, assume 1<k and 8*k-6≤n.",
+      "scope_and_credit": "Hanna’s fifth COMMENTS congruence in revision 22, with the cutoff corrected by Hanna in revision 17.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b154c7764dba3ca87d516b78b2515de2aeb421e2628e3a4da20b9c11386e014",
+  "repository": "lean4human/L4H-20261208-095039-246A-HannaA232695GeneralPowersOfTwo",
+  "reviewer_operation": "site-review-dRgiGouNmbXmKpupEc_fs3tEsxu_8PbCDa4njSQ8QVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A232695 revision 22 identifies the series in NAME and its zero-based integer exponential coefficients in EXAMPLE and OFFSET. The fifth COMMENTS congruence states both quantifiers and the inclusive cutoff. The version history attributes the family to Paul D. Hanna in revision 2 and the corrected boundary to Hanna in revision 17. The frozen manuscript and Lean target retain the normalization, coefficient convention and full range. A separately compiled recurrence justifies the existence and uniqueness built into the target. The third and fourth COMMENTS congruences are the k=2 and k=3 instances. The two earlier congruences have their own targets and are exactly the residue conclusions of the fixed TrureTuring result.",
+  "source_digest": "ae454d18bf25adbd7945f92ded6e32e3667aeb57753e2016b11c9304d58c3040",
+  "target_id": "proposition"
+}
