@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-095039-246A-HannaA232695GeneralPowersOfTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)$ be the normalized rational formal power series specified by\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).\n$$\nIts integer exponential coefficients are $a(n)=n!\\,[x^n]A(x)$. Prove that for all natural numbers $k,n$ with $k>1$ and $n\\ge 8k-6$,\n$$\n2^k\\mid a(n).\n$$\nThe separately listed cases are $4\\mid a(n)$ for $n\\ge 10$ and $8\\mid a(n)$ for $n\\ge 18$.",
+          "title": "Hanna’s OEIS A232695 conjecture on divisibility by powers of two",
+          "value": "The conjecture gives a common linear bound in $k$ beyond which the exponential coefficients vanish modulo $2^k$."
+        },
+        "zh": {
+          "statement": "设 $A(x)$ 为下列方程确定的正规化有理系数形式幂级数\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x(A'(x))^5\\bigr).\n$$\n其指数生成函数的整数系数为 $a(n)=n!\\,[x^n]A(x)$。证明对所有满足 $k>1$ 且 $n\\ge 8k-6$ 的自然数 $k,n$，都有\n$$\n2^k\\mid a(n).\n$$\n原文单列的两种情形为 $n\\ge 10$ 时 $4\\mid a(n)$，以及 $n\\ge 18$ 时 $8\\mid a(n)$。",
+          "title": "Hanna 的 OEIS A232695 二的幂整除猜想",
+          "value": "该猜想给出一个关于 $k$ 的统一线性阈值，从该阈值起，指数生成函数的系数模 $2^k$ 全为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A232695, revision 22 (3 December 2013), fifth congruence in COMMENTS (%C): “a(n) == 0 (mod 2^k) for n>=(8*k-6) for k>1.” The preceding two lines are the cases k = 2 and k = 3. The normalized equation appears in %N, with the exponential expansion in %e and zero offset in %O.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna states the cutoff 8k−6 in his revision 17 of A232695 on 28 November 2013. The pinned TrureTuring theorem HannaA232695Congruences.result proves integrality at every index, congruence to one modulo five at every index and evenness from index four.",
+        "revision": "cf251c701cb9c5b4bcd214e317212fe6fb19f497",
+        "sha256": "ae454d18bf25adbd7945f92ded6e32e3667aeb57753e2016b11c9304d58c3040"
+      },
+      "state": "preparing",
+      "target_digest": "28b8ea557aef448dbd0e7764fb1755dcf851081f7dfacc2c55bf3b06ed8d30cb"
+    }
+  }
 }
